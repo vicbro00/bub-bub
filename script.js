@@ -79,7 +79,7 @@ let hungerInterval = setInterval(() => {
   decreaseHappiness();
   decreaseHunger();
   updateStats();
-}, 1000);
+}, 5000);
 
 function feedPet() {
   hunger++;
