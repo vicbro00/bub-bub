@@ -18,12 +18,19 @@
         <img id="petImg" src="images/Bub bub happy.png" alt="Happy Bub bub" />
 
         <div class="stats">
-          <p>Hunger: <span id="hungerValue">100</span></p>
-          <p>Happiness: <span id="happinessValue">☺️</span></p>
+          <p>Hunger: <span id="hungerValue"></span></p>
+          <div class="bar-container">
+            <div class="bar-fill" id="hungerBar"></div>
+          </div>
+          <p>Happiness: <span id="happinessValue"></span></p>
+          <div class="bar-container">
+            <div class="bar-fill" id="happinessBar"></div>
+          </div>
         </div>
 
         <div class="buttons">
-          <button id="feedBtn">Feed</button>
+          <button id="feedBtn">Feed treat</button>
+          <button id="feedTen">Feed 10 treats</button>
           <button id="playBtn">Play</button>
         </div>
       </div>
