@@ -8,6 +8,12 @@ if (localStorage.getItem("happiness") !== null) {
   happiness = +localStorage.getItem("happiness");
 }
 
+function checkHappinessFloor() {
+  if (hunger > 75 && happiness < 75) {
+    happiness = 75;
+  }
+}
+
 updateStats();
 
 function decreaseHappiness() {
@@ -16,9 +22,8 @@ function decreaseHappiness() {
   } else if (hunger >= 50) {
     happiness--;
   }
-  if (hunger > 50 && happiness < 75) {
-    happiness = 75;
-  }
+
+  checkHappinessFloor();
 
   if (happiness < 0) {
     happiness = 0;
@@ -74,7 +79,7 @@ let hungerInterval = setInterval(() => {
   decreaseHappiness();
   decreaseHunger();
   updateStats();
-}, 5000);
+}, 1000);
 
 function feedPet() {
   hunger++;
@@ -92,10 +97,11 @@ let feedBtn = document.querySelectorAll("#feedBtn");
 feedBtn.forEach((button) => {
   button.addEventListener("click", () => {
     feedPet();
-    updateStats();
+    checkHappinessFloor();
     if (hunger > 100) {
       hunger = 100;
     }
+    updateStats();
   });
 });
 
@@ -103,10 +109,11 @@ let feed10 = document.querySelectorAll("#feedTen");
 feed10.forEach((button) => {
   button.addEventListener("click", () => {
     feedTen();
-    updateStats();
+    checkHappinessFloor();
     if (hunger > 100) {
       hunger = 100;
     }
+    updateStats();
   });
 });
 
