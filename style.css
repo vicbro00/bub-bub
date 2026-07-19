@@ -2,7 +2,6 @@ body {
   margin: 0;
   height: 100vh;
   background-color: #f8fafc;
-  /* Creates perfectly repeating dots using background scaling */
   background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
   background-size: 24px 24px;
   font-family: "Quicksand", sans-serif;
@@ -77,4 +76,20 @@ body {
   height: 100%;
   background-color: #a4b92d;
   transition: width 0.3s ease;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+#petImg {
+  animation: float 3s ease-in-out infinite;
 }
