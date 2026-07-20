@@ -1,17 +1,18 @@
 let hunger = 100;
 let happiness = 100;
 
-if (localStorage.getItem("hunger") !== null) {
-  hunger = +localStorage.getItem("hunger");
-}
-if (localStorage.getItem("happiness") !== null) {
-  happiness = +localStorage.getItem("happiness");
-}
+hunger =
+  localStorage.getItem("hunger") !== null
+    ? +localStorage.getItem("hunger")
+    : hunger;
+
+happiness =
+  localStorage.getItem("happiness") !== null
+    ? +localStorage.getItem("happiness")
+    : happiness;
 
 function checkHappinessFloor() {
-  if (hunger > 75 && happiness < 75) {
-    happiness = 75;
-  }
+  if (hunger > 75 && happiness < 75) happiness = 75;
 }
 
 updateStats();
@@ -25,17 +26,13 @@ function decreaseHappiness() {
 
   checkHappinessFloor();
 
-  if (happiness < 0) {
-    happiness = 0;
-  }
+  happiness = happiness < 0 ? 0 : happiness;
 }
 
 function decreaseHunger() {
   hunger--;
 
-  if (hunger < 0) {
-    hunger = 0;
-  }
+  hunger = hunger < 0 ? 0 : hunger;
 }
 
 function updatePetImage() {
